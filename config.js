@@ -9,8 +9,8 @@
  * プレースホルダのまま公開しないこと。差し替え漏れがないか README のチェックリストで確認する。
  */
 window.DANDORI_CONFIG = {
-  // 診断サイト自体の公開URL（末尾スラッシュなし）
-  SITE_URL: "https://example.com/diagnosis",
+  // 診断サイト自体の公開URL（末尾スラッシュなし、2026-12-13 GitHub Pages公開で実URL化）
+  SITE_URL: "https://s-taka-1024.github.io/dandori-diagnosis",
 
   // 詳細レポート（500円・買い切り）のBOOTH商品ページ（2026-12-13出品・公開済み）
   BOOTH_REPORT_URL: "https://hibilab.booth.pm/items/9372330",
