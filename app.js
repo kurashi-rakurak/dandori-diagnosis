@@ -32,6 +32,17 @@
     } catch (e) {
       /* localStorage が使えない環境では計測を諦める（診断自体は続行） */
     }
+    if (window.goatcounter && window.goatcounter.count) {
+      try {
+        window.goatcounter.count({
+          path: "/" + eventName,
+          title: eventName,
+          event: true
+        });
+      } catch (e) {
+        /* 計測の失敗で診断を止めない */
+      }
+    }
     if (CONFIG.ANALYTICS_ENDPOINT) {
       try {
         var payload = JSON.stringify({
