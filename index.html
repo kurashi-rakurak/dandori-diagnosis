@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>わたしの段取りタイプ診断｜暮らしの進め方を4タイプで見る無料診断</title>
+<meta name="description" content="買い物・料理・掃除・予定の進め方から、あなたの段取りタイプを4つに分類する無料診断。全20問・約3分。タイプ名と要約は無料で全部見られます。">
+<!-- OGP: 画像はかなで制作中（納期12/14）。納品後に assets/ogp.jpg を配置し、og:url は config.js の SITE_URL と揃える -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="わたしの段取りタイプ診断">
+<meta property="og:description" content="買い物・料理・掃除・予定の進め方から、あなたの段取りタイプが分かります。全20問・約3分・無料。">
+<meta property="og:image" content="assets/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ===== トップ画面 ===== -->
+  <section id="screen-top" class="screen">
+    <p class="eyebrow">無料診断</p>
+    <h1>わたしの段取りタイプ診断</h1>
+    <p class="lead">
+      買い物、料理、掃除、予定の組み立て方。<br>
+      暮らしの進め方には、人それぞれのクセがあります。<br>
+      20の質問に答えると、あなたの「段取りタイプ」が分かります。
+    </p>
+    <img class="keyvisual" src="assets/ogp.jpg" alt="わたしの段取りタイプ診断 キービジュアル" onerror="this.style.display='none'">
+    <ul class="top-points">
+      <li>全20問・約3分、タップだけで答えられます</li>
+      <li>診断結果（タイプ名・要約・傾向グラフ）は無料で全部見られます</li>
+      <li>回答はお使いのブラウザの中だけで処理され、送信・保存されません</li>
+    </ul>
+    <button id="btn-start" class="btn-primary" type="button">診断をはじめる（無料）</button>
+    <p class="top-note">
+      もっと詳しい解説が読みたい方には、詳細レポート（PDF・500円・買い切り）も用意しています。
+      診断だけなら料金はかかりません。
+    </p>
+    <p class="disclaimer-short">
+      本診断は、日々の暮らしの進め方の傾向を楽しみながら眺めるための自己理解コンテンツです。
+      医療・心理に関する専門的な診断ではありません。
+    </p>
+  </section>
+
+  <!-- ===== 質問画面 ===== -->
+  <section id="screen-quiz" class="screen" hidden>
+    <div class="progress-head">
+      <span id="progress-label">Q1 / 20</span>
+      <span id="scene-label" class="scene-label"></span>
+    </div>
+    <div class="progress-bar"><div id="progress-fill"></div></div>
+    <h2 id="question-text" class="question-text"></h2>
+    <div id="choices" class="choices"></div>
+    <button id="btn-back" class="btn-text" type="button">← 前の質問に戻る</button>
+  </section>
+
+  <!-- ===== 結果画面 ===== -->
+  <section id="screen-result" class="screen" hidden>
+    <p class="eyebrow">診断結果</p>
+    <div class="result-type">
+      <p class="result-prefix">あなたは</p>
+      <h2 id="result-name" class="result-name"></h2>
+      <p id="result-catch" class="result-catch"></p>
+    </div>
+
+    <div id="result-summary" class="result-summary"></div>
+    <div id="result-description" class="result-description"></div>
+
+    <div class="balance">
+      <h3>あなたの段取りバランス</h3>
+      <div id="balance-bars"></div>
+      <p id="result-subtype" class="result-subtype"></p>
+    </div>
+
+    <div class="share-block">
+      <h3>結果をシェアする</h3>
+      <a id="btn-share" class="btn-share" href="#" target="_blank" rel="noopener">Xで結果をシェア</a>
+    </div>
+
+    <div class="report-block">
+      <h3>もっと詳しく知りたい方へ：詳細レポート（PDF）のご案内</h3>
+      <p>
+        この診断の詳細レポートを、BOOTHで販売しています。<br>
+        価格は <strong>500円（税込）</strong> です。<strong>買い切り商品で、月額料金などの継続課金はありません。</strong>
+        一度購入すれば、追加料金なしで何度でも読めます。
+      </p>
+      <p class="report-toc-title">レポートの内容（目次は全部、先にお見せします）</p>
+      <ul class="report-toc">
+        <li>あなたのタイプの詳細解説（考え方のクセと、得意な進め方）</li>
+        <li>場面別の強み／つまずきやすい点（買い物・料理・掃除・予定管理）</li>
+        <li>今日からできる段取り替えチェックリスト</li>
+        <li>1週間の段取り見直しプラン</li>
+        <li>サブタイプとの組み合わせ解説（全12通り収録。あなたの組み合わせが読めます）</li>
+      </ul>
+      <p>
+        診断結果そのものは、このページの無料表示で完結しています。
+        レポートは「分かった」を「変えてみる」に進めたい方向けの、具体策をまとめた読み物です。
+      </p>
+      <a id="btn-booth" class="btn-primary" href="#" target="_blank" rel="noopener">詳細レポートを見る（BOOTH・500円）</a>
+    </div>
+
+    <div id="upsell-block" class="upsell-block"></div>
+
+    <div class="disclaimer">
+      <h3>ご利用にあたって</h3>
+      <p>
+        本診断は、日々の暮らしの進め方の傾向を、楽しみながら眺めるための自己理解コンテンツです。
+        医療・心理に関する専門的な診断ではなく、結果があなたの性格や能力を断定するものではありません。
+      </p>
+      <p>
+        タイプ分類は本サービス独自のもので、医学的・心理学的な根拠に基づく判定ではありません。
+        結果とご自身の実感が違う場合は、実感のほうを優先してください。
+      </p>
+      <p>詳細レポートは買い切り商品です。月額課金などの継続料金は発生しません。</p>
+      <p>回答内容はお使いのブラウザの中だけで処理され、サーバーへ送信・保存されることはありません。</p>
+    </div>
+
+    <button id="btn-retry" class="btn-text" type="button">もう一度診断する</button>
+  </section>
+
+  <footer class="footer">
+    <p>わたしの段取りタイプ診断</p>
+  </footer>
+</main>
+
+<script src="config.js"></script>
+<script src="quiz-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
