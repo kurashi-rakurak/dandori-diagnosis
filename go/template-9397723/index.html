@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BOOTHへ移動します</title>
+<script>
+(function () {
+  var target = "https://hibilab.booth.pm/items/9397723";
+  var counted = false;
+  function go() {
+    if (counted) return;
+    counted = true;
+    location.replace(target);
+  }
+  // クリックだけを匿名計測（個人情報・回答内容は送らない）。送信失敗でも遷移は止めない。
+  try {
+    var url = "https://dandori-diagnosis.goatcounter.com/count?p=" +
+      encodeURIComponent("/go/template-9397723") +
+      "&t=" + encodeURIComponent("配信告知テンプレート3点セット クリック") +
+      "&e=1&s=" + Math.random().toString(36).slice(2);
+    var img = new Image();
+    img.onload = go;
+    img.onerror = go;
+    img.src = url;
+  } catch (e) { /* fall through to timeout */ }
+  setTimeout(go, 600);
+})();
+</script>
+</head>
+<body>
+<p>BOOTHの商品ページへ移動します。自動で移動しない場合は
+<a href="https://hibilab.booth.pm/items/9397723">こちら</a>を押してください。</p>
+</body>
+</html>
